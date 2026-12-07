@@ -94,13 +94,13 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         # disable for now until we resolve frontend dependencies
-#         'DIRS': [
-#             # add access to base geniza templates like error pages, solr error, etc
-#             BASE_DIR / "madad" / "templates",
-#
+        'DIRS': [
+
+            BASE_DIR / "madad" / "templates",
+#             # TBD add access to base geniza templates like error pages, solr error, etc#
 #             Path(geniza.__path__[0]) / "templates",
 #
-#         ],
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

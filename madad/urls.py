@@ -7,6 +7,9 @@ from django.urls import include, path
 
 from madad.views import home
 
+# configure admin site
+admin.site.site_header = "Madad Admin"          # Main header at the top of pages
+
 urlpatterns = [
     path('', home, name='home'),
     path('admin/', admin.site.urls),
