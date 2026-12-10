@@ -1,0 +1,68 @@
+[gitflow]
+	version = 1.0
+	initialized = true
+[gitflow "branch.bugfix"]
+	type = topic
+	parent = develop
+	startPoint = develop
+	upstreamStrategy = merge
+	downstreamStrategy = rebase
+	prefix = bugfix/
+	autoUpdate = false
+[gitflow "branch.release"]
+	type = topic
+	parent = main
+	startPoint = develop
+	upstreamStrategy = merge
+	downstreamStrategy = merge
+	prefix = release/
+	autoUpdate = false
+	tag = true
+[gitflow "branch.hotfix"]
+	type = topic
+	parent = main
+	startPoint = main
+	upstreamStrategy = merge
+	downstreamStrategy = rebase
+	prefix = hotfix/
+	autoUpdate = false
+	tag = true
+[gitflow "branch.support"]
+	type = topic
+	parent = main
+	startPoint = main
+	upstreamStrategy = none
+	downstreamStrategy = none
+	prefix = support/
+	autoUpdate = false
+[gitflow "branch.main"]
+	type = base
+	upstreamStrategy = none
+	downstreamStrategy = none
+	autoUpdate = false
+[gitflow "branch.develop"]
+	type = base
+	parent = main
+	upstreamStrategy = merge
+	downstreamStrategy = merge
+	autoUpdate = true
+[gitflow "branch.feature"]
+	type = topic
+	parent = develop
+	startPoint = develop
+	upstreamStrategy = merge
+	downstreamStrategy = rebase
+	prefix = feature/
+	autoUpdate = false
+[gitflow "release"]
+	fetch = true
+[gitflow "feature.start"]
+	fetch = true
+[gitflow "bugfix.start"]
+	fetch = true
+[gitflow "hotfix.start"]
+	fetch = true
+[gitflow "release.finish"]
+	updatemessage = chore: sync %b from %p
+[gitflow "hotfix.finish"]
+	updatemessage = chore: sync %b from %p
