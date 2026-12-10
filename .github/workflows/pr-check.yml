@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   validate-gitflow:
-    name: Validate GitFlow branch rules
+    name: gitflow-branches
     runs-on: ubuntu-latest
     env:
       HEAD_REF: ${{ github.head_ref }}

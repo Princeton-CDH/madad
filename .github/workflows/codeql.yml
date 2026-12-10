@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   analyze:
-    name: Analyze (${{ matrix.language }})
+    name: codeql (${{ matrix.language }})
     runs-on: ubuntu-latest
     permissions:
       # required for all workflows
