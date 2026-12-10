@@ -30,3 +30,33 @@ docker compose up -d
 You will have to create a `madad` solr collection/core the first time you do this.
 
 Start the application with Django runserver, then open the django admin interface - you should see the corpus section with fragments and documents.
+
+## Local development
+
+### Install
+
+Install [uv](https://docs.astral.sh/uv/), then install Python and dependencies (Python version is set in `.python-version`):
+
+```sh
+uv sync
+```
+
+### Branching model
+
+This project uses classic [git-flow](https://git-flow.sh): `main` holds releases, `develop` is the integration branch, and work happens on `feature/`, `bugfix/`, `release/`, and `hotfix/` branches merged by pull request.
+
+Install [git-flow-next](https://git-flow.sh/docs/installation/) (`brew install git-flow-next`). Shared git-flow configuration is committed in `.gitflow`; include it in your local git config once per clone:
+
+```sh
+git config --local include.path ../.gitflow
+git flow overview
+```
+
+### Checks
+
+Lint and format with [Ruff](https://docs.astral.sh/ruff/):
+
+```sh
+uv run ruff check
+uv run ruff format
+```
