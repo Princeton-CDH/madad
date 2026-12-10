@@ -47,10 +47,10 @@ uv sync
 
 This project uses classic [git-flow](https://git-flow.sh): `main` holds releases, `develop` is the integration branch, and work happens on `feature/`, `bugfix/`, `release/`, and `hotfix/` branches merged by pull request.
 
-Install [git-flow-next](https://git-flow.sh/docs/installation/) (`brew install git-flow-next`). Shared git-flow configuration is committed in `.gitflow`; include it in your local git config once per clone:
+Install [git-flow-next](https://git-flow.sh/docs/installation/) 2.x (`brew install git-flow-next`). Shared git-flow configuration is committed in `.gitflow`; the first git-flow command in a fresh clone offers to activate it. After `.gitflow` changes, re-sync your local config:
 
 ```sh
-git config --local include.path ../.gitflow
+git flow config sync
 git flow overview
 ```
 

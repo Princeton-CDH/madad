@@ -64,5 +64,7 @@
 	fetch = true
 [gitflow "release.finish"]
 	updatemessage = chore: sync %b from %p
+	keepremote = true
 [gitflow "hotfix.finish"]
 	updatemessage = chore: sync %b from %p
+	keepremote = true
