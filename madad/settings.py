@@ -9,8 +9,8 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-from pathlib import Path
 
+from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-%%2x6gs&&8sj&9dict7&+&w*1t-fe_cft1*btzzbhwrv8)r9ij'
+SECRET_KEY = "django-insecure-%%2x6gs&&8sj&9dict7&+&w*1t-fe_cft1*btzzbhwrv8)r9ij"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -36,18 +36,18 @@ PGP_DOCTYPE_GUIDE = ""
 SCRIPT_USERNAME = "script"
 
 # username for representing activity by entire team, or no specific user
-TEAM_USERNAME = "pgl" # ?
+TEAM_USERNAME = "pgl"  # ?
 
 # Application definition
 
 INSTALLED_APPS = [
     "modeltranslation",  # must come before admin config
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
     # customize to integrate geniza components & required dependencies
     "dal",  # Django autocomplete light
     "dal_select2",
@@ -59,7 +59,6 @@ INSTALLED_APPS = [
     "djiffy",
     "parasolr",
     # omitting wagtail for now
-
     "geniza.common",
     "geniza.corpus.apps.CorpusAppConfig",  # app config binds tag signal handlers
     "geniza.annotations",  # imported in corpus.models
@@ -81,41 +80,41 @@ SOLR_CONNECTIONS = {
 }
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = 'madad.urls'
+ROOT_URLCONF = "madad.urls"
 
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
         # disable for now until we resolve frontend dependencies
-#         'DIRS': [
-#             # add access to base geniza templates like error pages, solr error, etc
-#             BASE_DIR / "madad" / "templates",
-#
-#             Path(geniza.__path__[0]) / "templates",
-#
-#         ],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        #         'DIRS': [
+        #             # add access to base geniza templates like error pages, solr error, etc
+        #             BASE_DIR / "madad" / "templates",
+        #
+        #             Path(geniza.__path__[0]) / "templates",
+        #
+        #         ],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'madad.wsgi.application'
+WSGI_APPLICATION = "madad.wsgi.application"
 
 
 # Database
@@ -142,16 +141,16 @@ SITE_ID = 1
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
 
@@ -159,7 +158,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en'
+LANGUAGE_CODE = "en"
 # configure all languages that we want available for translated content in the database
 LANGUAGES = [
     ("en", "English"),
@@ -167,11 +166,9 @@ LANGUAGES = [
     ("ar", "Arabic"),
 ]
 # restrict wagtail and public site to english-only for now, so we don't have to translate site content
-WAGTAIL_CONTENT_LANGUAGES = [
-    LANGUAGES[0]
-]
+WAGTAIL_CONTENT_LANGUAGES = [LANGUAGES[0]]
 PUBLIC_SITE_LANGUAGES = [
-   "en",
+    "en",
 ]
 
 
@@ -185,9 +182,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = "static/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

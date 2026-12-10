@@ -1,12 +1,31 @@
 [project]
 name = "madad"
 version = "0.1.0"
-description = "Add your description here"
+description = "Madad: catalog of Geniza content, powered by the PGP v4 codebase"
 readme = "README.md"
 requires-python = ">=3.12.10"
 dependencies = [
-    "geniza",  # rely on geniza for requirements & specific versions
+    "geniza", # rely on geniza for requirements & specific versions
 ]
 
 [tool.uv.sources]
-geniza = { git = "https://github.com/Princeton-CDH/geniza.git", branch = "feature/support-madad"  }
+geniza = { git = "https://github.com/Princeton-CDH/geniza.git", branch = "feature/support-madad" }
+
+[dependency-groups]
+dev = ["ruff>=0.17.7"]
+
+[tool.ruff]
+extend-exclude = ["solr_conf"]
+
+[tool.ruff.lint]
+extend-select = [
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "DJ",   # flake8-django
+    "I",    # isort
+    "PERF", # perflint
+    "PTH",  # flake8-use-pathlib
+    "RUF",  # ruff-specific rules
+    "SIM",  # flake8-simplify
+    "UP",   # pyupgrade
+]
