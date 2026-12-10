@@ -2,6 +2,8 @@
 
 catalog geniza content / powered by pgpv4
 
+______________________________________________________________________
+
 Preliminary proof-of-concept django site that uses the PGPv4 `geniza` codebase as a dependency and installs
 the `geniza.common` and `geniza.corpus` apps.
 
@@ -54,9 +56,15 @@ git flow overview
 
 ### Checks
 
-Lint and format with [Ruff](https://docs.astral.sh/ruff/):
+Linting, formatting, and other checks run as [pre-commit](https://pre-commit.com/) hooks (configured in `.pre-commit-config.yaml`). Install pre-commit and enable the hooks:
 
 ```sh
-uv run ruff check
-uv run ruff format
+uv tool install pre-commit --with pre-commit-uv
+pre-commit install
+```
+
+To run all hooks manually:
+
+```sh
+pre-commit run --all-files
 ```
