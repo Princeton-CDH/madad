@@ -18,6 +18,9 @@ dev = ["ruff>=0.17.7"]
 [tool.ruff]
 extend-exclude = ["solr_conf"]
 
+[tool.ruff.lint.per-file-ignores]
+# disable checks for undefined variable, invalid module name
+"madad/settings/local_settings.sample.py" = ["F821", "N999"]
 [tool.ruff.lint]
 extend-select = [
     "B",    # flake8-bugbear
