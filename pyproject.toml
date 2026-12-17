@@ -5,7 +5,8 @@ description = "Madad: catalog of Geniza content, powered by the PGP v4 codebase"
 readme = "README.md"
 requires-python = ">=3.12.10"
 dependencies = [
-    "geniza", # rely on geniza for requirements & specific versions
+    "django-split-settings>=1.3.2",
+    "geniza",                       # rely on geniza for requirements & specific versions
 ]
 
 [tool.uv.sources]
@@ -17,6 +18,9 @@ dev = ["ruff>=0.17.7"]
 [tool.ruff]
 extend-exclude = ["solr_conf"]
 
+[tool.ruff.lint.per-file-ignores]
+# disable checks for undefined variable, invalid module name
+"madad/settings/local_settings.sample.py" = ["F821", "N999"]
 [tool.ruff.lint]
 extend-select = [
     "B",    # flake8-bugbear

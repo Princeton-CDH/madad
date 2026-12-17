@@ -1,0 +1,22 @@
+{% extends 'admin/base.html' %}
+
+{# colors drawn from Geniza Lab medallion logo #}
+{% block extrastyle %}{{ block.super }}
+<style>
+html[data-theme="light"], :root {
+  --primary: #87e1d1;
+  --secondary: #00a19b;
+  --link-fg: #004987;
+  --link-selected-fg: #8f5bb2;
+
+  --delete-button-bg: #9e1f63;
+}
+/* inherits light, override where needed for contrast */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --link-fg: #81d4fa;
+        --breadcrumbs-link-fg:  #4c2f48;;
+    }
+}
+</style>
+{% endblock %}
